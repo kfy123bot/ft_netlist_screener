@@ -1,0 +1,28 @@
+library(testlib) {
+  cell(NAND2X1) {
+    area : 1.0;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) { direction : output; }
+  }
+
+  cell(INVX1) {
+    area : 0.6;
+    pin(A) { direction : input; }
+    pin(Y) { direction : output; }
+  }
+
+  cell(DFFPOSX1) {
+    area : 2.0;
+    ff(IQ1, IQN1) { }
+    pin(D) { direction : input; }
+    pin(CLK) { direction : input; }
+    pin(Q) { direction : output; }
+  }
+
+  cell(BUFX1) {
+    area : 0.8;
+    pin(I) { direction : input; }
+    pin(Z) { direction : output; }
+  }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+tests/output/
+parser.out
+parsetab.py
+*.pyc

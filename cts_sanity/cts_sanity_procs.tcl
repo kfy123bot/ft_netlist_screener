@@ -1,0 +1,23 @@
+source ../scripts/cts_sanity/proc_chk_icg_tie_value.tcl
+source ../scripts/cts_sanity/proc_chk_clock_no_load.tcl
+source ../scripts/cts_sanity/proc_chk_icg_no_load.tcl
+source ../scripts/cts_sanity/proc_chk_seq_no_gated.tcl
+source ../scripts/cts_sanity/proc_chk_ck_group.tcl
+source ../scripts/cts_sanity/proc_chk_unclock_leaf.tcl
+source ../scripts/cts_sanity/proc_list_master_gen_clk.tcl
+source ../scripts/cts_sanity/proc_list_ck_structure.tcl
+source ../scripts/cts_sanity/proc_chk_subsys_clk_out.tcl
+source ../scripts/cts_sanity/proc_chk_subsys_multi_clk_in.tcl
+source ../scripts/cts_sanity/proc_chk_unbalance_leaf_cnt.tcl
+source ../scripts/cts_sanity/proc_chk_master_genclk_async_path.tcl
+source ../scripts/cts_sanity/proc_chk_basic_qa.tcl
+source ../scripts/cts_sanity/proc_chk_ck_used_as_data.tcl
+source ../scripts/cts_sanity/proc_chk_input_float.tcl
+source ../scripts/cts_sanity/proc_chk_b2b.tcl
+source ../scripts/cts_sanity/proc_chk_clock_si_effect.tcl
+source ../scripts/cts_sanity/proc_chk_ck_type.tcl
+source ../scripts/cts_sanity/proc_chk_nets_with_multiple_drivers.tcl
+source ../scripts/cts_sanity/proc_chk_dont_use_cell.tcl
+source ../scripts/cts_sanity/proc_chk_inpin_no_tiecell.tcl
+source ../scripts/cts_sanity/proc_chk_pin_count_distribution.tcl
+

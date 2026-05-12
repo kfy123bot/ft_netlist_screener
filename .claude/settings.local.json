@@ -1,0 +1,9 @@
+{
+  "env": {
+    "LX02_TMUX_HELPER": "D:/AI/codex_wrk/.claude/tools/lx02_tmux.py",
+    "TMUX_HELPER": "D:/AI/codex_wrk/.claude/tools/lx02_tmux.py",
+    "TMUX_HOST": "lx02",
+    "TMUX_USER": "keviny",
+    "TMUX_TARGET": "layout:0"
+  }
+}

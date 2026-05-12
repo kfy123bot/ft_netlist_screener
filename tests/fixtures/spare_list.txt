@@ -1,0 +1,2 @@
+u1 (NAND2X1)
+u3 (INVX1)
