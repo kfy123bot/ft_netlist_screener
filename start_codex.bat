@@ -1,6 +1,6 @@
 @echo off
 set ANTHROPIC_BASE_URL=http://aigateway.fitipower.inc
-set ANTHROPIC_AUTH_TOKEN=sk-personal-SeneU6zVfPTNjTAAZ-kevin.yao
+set ANTHROPIC_AUTH_TOKEN=%ANTHROPIC_AUTH_TOKEN%
 
 set CLAUDE_CODE_AUTO_APPROVE=true
 
