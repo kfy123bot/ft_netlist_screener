@@ -51,3 +51,19 @@ def test_cli_cmd_file_generates_outputs():
     rpt_text = (out_dir / "top_uns.rpt").read_text(encoding="utf-8")
     assert "Design Summary" in rpt_text
     assert "Report : check_cell_connection" in rpt_text
+
+    # Profiling sections (Phase 6)
+    assert "Module Reference" in rpt_text
+    assert "Cell Reference" in rpt_text
+    assert "Primary Port" in rpt_text
+    assert "Fan-out Distribution" in rpt_text
+    assert "Design Hierarchy" in rpt_text
+
+    # Engineering Rule Check sections
+    assert "Report : reference" in rpt_text
+    assert "Report : check_sub_design" in rpt_text
+    assert "Report : check_timing_arcs" in rpt_text
+
+    # Ref cell area in log (Phase 7)
+    log_text2 = (out_dir / "top_uns.log").read_text(encoding="utf-8")
+    assert "area:" in log_text2

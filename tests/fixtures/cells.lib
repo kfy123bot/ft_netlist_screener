@@ -25,4 +25,11 @@ library(testlib) {
     pin(I) { direction : input; }
     pin(Z) { direction : output; }
   }
+
+  cell(AND2X1) {
+    area : 1.2;
+    pin(A) { direction : input; }
+    pin(B) { direction : input; }
+    pin(Y) { direction : output; }
+  }
 }

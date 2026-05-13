@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
 
 from lib.checker import CheckConfig, run_checks
 from lib.lib_parser import parse_lib_files
+from lib.netlist_db import SpareSpec
 from lib.reporter import (
     write_analog_path_sdc,
     write_clock_tree_cell_rpt,
@@ -131,6 +132,31 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     return parser.parse_args(merged_argv)
 
 
+def _parse_spare_spec(path: str) -> SpareSpec:
+    """Parse spare spec file. Format: 'inst_name (CellType)' per line."""
+    entries: dict[str, str] = {}
+    p = Path(path)
+    if not p.exists():
+        return SpareSpec(entries=entries)
+    for raw_line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        # Format: "inst_name (CellType)" or "inst_name  CellType"
+        if "(" in line:
+            inst = line.split("(", 1)[0].strip()
+            cell = line.split("(", 1)[1].rstrip(")").strip()
+        else:
+            parts = line.split()
+            if len(parts) >= 2:
+                inst, cell = parts[0], parts[1]
+            else:
+                continue
+        if inst and cell:
+            entries[inst] = cell
+    return SpareSpec(entries=entries)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv if argv is not None else sys.argv[1:])
     logger = Logger()
@@ -138,9 +164,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.netlist:
         logger.fatal("-netlist is required")
 
-    lib_files = [*args.lib, *args.iolib, *args.mlib]
-
-    libdb = parse_lib_files(lib_files, logger)
+    libdb = parse_lib_files(args.lib, args.iolib, args.mlib, logger)
     db = parse_verilog_files(args.netlist, logger)
 
     top = db.resolve_top(args.top)
@@ -149,22 +173,28 @@ def main(argv: list[str] | None = None) -> int:
         max_block_size=args.max_block_size,
         max_logic_level=args.max_logic_level,
         skip_escape_char=args.skip_escape_char,
+        ref_cell=args.ref,
+        clock_roots=args.clock,
+        analog_libpins=args.analog_libpin,
+        spare_spec=_parse_spare_spec(args.spare_spec) if args.spare_spec else None,
     )
 
-    findings = run_checks(db, libdb, top, cfg)
+    findings, metrics = run_checks(db, libdb, top, cfg)
 
     output_dir = Path(args.opath).resolve()
+    all_lib_files = [*args.lib, *args.iolib, *args.mlib]
     log_path = write_uns_log(
         output_dir,
         top,
         findings,
-        lib_files,
+        all_lib_files,
         args.netlist,
         ref_cell=args.ref,
         max_fanout=args.max_fanout,
         max_logic_level=args.max_logic_level,
+        libdb=libdb,
     )
-    rpt_path = write_uns_report(output_dir, top, findings, db)
+    rpt_path = write_uns_report(output_dir, top, findings, db, metrics, libdb)
 
     validated_path = None
     if args.buf:

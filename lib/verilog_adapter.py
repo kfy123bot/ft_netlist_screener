@@ -74,12 +74,15 @@ def _extract_net(expr: str) -> str | None:
 
 def _record_port_decl(module, decl_node) -> None:
     direction = decl_node.__class__.__name__.lower()
+    width = _width_of(decl_node)
     module.ports[decl_node.name] = PortDecl(
         name=decl_node.name,
         direction=direction,
-        width=_width_of(decl_node),
+        width=width,
     )
     module.nets.add(decl_node.name)
+    if width > 1:
+        module.bus_decls[decl_node.name] = width
 
 
 def parse_verilog_files(paths: list[str], logger: Logger) -> NetlistDB:
@@ -118,6 +121,9 @@ def parse_verilog_files(paths: list[str], logger: Logger) -> NetlistDB:
                             _record_port_decl(mod, decl)
                         elif isinstance(decl, (Wire, Tri, Reg)):
                             mod.nets.add(decl.name)
+                            w = _width_of(decl)
+                            if w > 1:
+                                mod.bus_decls[decl.name] = w
 
                 elif isinstance(item, InstanceList):
                     for inst_node in item.instances:
@@ -139,6 +145,7 @@ def parse_verilog_files(paths: list[str], logger: Logger) -> NetlistDB:
                                 mod.nets.add(net)
 
                         mod.instances[inst_name] = inst
+                        mod.instance_refs[item.module] += 1
 
                 elif isinstance(item, Assign):
                     lhs = _expr_to_text(item.left, codegen).strip()
