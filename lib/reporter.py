@@ -73,7 +73,6 @@ def write_uns_log(
 
     with out.open("w", encoding="utf-8") as f:
         f.write("Netlist screener v3.0b6 2006/01/11\n")
-        f.write("Copyright (C) 2006, Global UniChip Corp.\n")
         f.write("All Rights Reserved.\n\n")
 
         f.write(f"({now_stamp()}) import design ...\n")
